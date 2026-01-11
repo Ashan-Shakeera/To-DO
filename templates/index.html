@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-4 text-primary">Welcome to Todo App</h1>
+        <p class="lead mb-4">Developed by Ashan Shakeera</p>
+        
+        {% if not 'user_id' in session %}
+            <div class="mt-5">
+                <a href="/register" class="btn btn-primary btn-lg me-3">
+                    <i class="bi bi-person-plus"></i> Get Started
+                </a>
+                <a href="/login" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-check-circle display-4 text-primary mb-3"></i>
+                            <h4>Easy to Use</h4>
+                            <p>Simple interface for task management</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-shield-check display-4 text-success mb-3"></i>
+                            <h4>Secure</h4>
+                            <p>Password protected with hashing</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-database display-4 text-info mb-3"></i>
+                            <h4>Database</h4>
+                            <p>SQLite database for data storage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="mt-5">
+                <a href="/dashboard" class="btn btn-primary btn-lg">
+                    <i class="bi bi-list-task"></i> Go to Dashboard
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

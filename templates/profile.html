@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">My Profile</h4>
+            </div>
+            <div class="card-body">
+                {% if user %}
+                <div class="row">
+                    <div class="col-md-4 text-center mb-4">
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" 
+                                 style="width: 100px; height: 100px; font-size: 2.5rem;">
+                                {{ user.username[0].upper() if user.username else 'U' }}
+                            </div>
+                        </div>
+                        <h4>{{ user.username }}</h4>
+                        <p class="text-muted">{{ user.email }}</p>
+                    </div>
+                    
+                    <div class="col-md-8">
+                        <h5>Account Information</h5>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Username</th>
+                                <td>{{ user.username }}</td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td>{{ user.email }}</td>
+                            </tr>
+                            <tr>
+                                <th>Member Since</th>
+                                <td>{{ user.created_at[:10] if user.created_at is string else user.created_at }}</td>
+                            </tr>
+                        </table>
+                        
+                        <h5 class="mt-4">Todo Statistics</h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h2 class="text-primary">{{ total_todos }}</h2>
+                                        <p class="mb-0">Total Todos</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h2 class="text-success">{{ completed_todos }}</h2>
+                                        <p class="mb-0">Completed</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h2 class="text-warning">{{ pending_todos }}</h2>
+                                        <p class="mb-0">Pending</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if pending_todos > 0 %}
+                        <div class="alert alert-info mt-3">
+                            <i class="bi bi-info-circle"></i>
+                            You have {{ pending_todos }} pending todos.
+                        </div>
+                        {% endif %}
+                        
+                        {% if completed_todos == total_todos and total_todos > 0 %}
+                        <div class="alert alert-success mt-3">
+                            <i class="bi bi-trophy"></i>
+                            Great job! All todos completed!
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    User information not found. Please login again.
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-footer text-center">
+                <a href="/dashboard" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
